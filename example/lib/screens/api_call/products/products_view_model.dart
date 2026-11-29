@@ -8,16 +8,11 @@ class ProductsViewModel {
   final VelocityBloc<ProductsModel?> productsBloc =
       VelocityBloc<ProductsModel?>(null);
 
-  /// Function to fetch all the products
-  fetchProducts() async {
-    ///getProducts() to fetch all the products
-    try {
-      var data = await repository.othersApi.getProducts();
-
-      ///After fetching all the products, the productsBloc is updated with all the products which is to be shown in UI.
-      productsBloc.onUpdateData(data);
-    } catch (e) {
-      productsBloc.onFailedResponse(error: e.toString());
-    }
+  /// Function to fetch all the products.
+  ///
+  /// `run()` wraps the API call and automatically emits the loading state
+  /// followed by the update/failed state, so there is no manual try/catch.
+  Future<void> fetchProducts() {
+    return productsBloc.run(() => repository.othersApi.getProducts());
   }
 }

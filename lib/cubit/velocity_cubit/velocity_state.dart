@@ -5,6 +5,17 @@ sealed class VelocityState<T> extends Equatable {
   final bool changed;
   final String error;
   const VelocityState(this.data, this.changed, this.error);
+
+  /// Whether the bloc is in its initial/loading phase.
+  ///
+  /// Typically `true` while data is being fetched from an API.
+  bool get isLoading => this is VelocityInitialState<T>;
+
+  /// Whether the bloc holds successfully loaded/updated data.
+  bool get hasData => this is VelocityUpdateState<T>;
+
+  /// Whether the bloc ended in a failed/error state.
+  bool get hasError => this is VelocityFailedState<T>;
 }
 
 /// VelocityInitialState

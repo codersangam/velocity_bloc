@@ -14,6 +14,7 @@ class _IncrementDecrementState extends State<IncrementDecrement> {
   /// Creating an Instance of controller or view_model
   IncrementDecrementViewModel incrementDecrementViewModel =
       IncrementDecrementViewModel();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -21,16 +22,18 @@ class _IncrementDecrementState extends State<IncrementDecrement> {
         title: Text(widget.title),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
-      body: BlocBuilder<VelocityBloc<int>, VelocityState<int>>(
+
+      /// VelocityBlocBuilder gives us the current value directly, so there is
+      /// no need to read `state.data` by hand.
+      body: VelocityBlocBuilder<int>(
         bloc: incrementDecrementViewModel.counterBloc,
-        builder: (context, state) {
+        builder: (context, count) {
           return Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                ///state.data holds the current state.
                 Text(
-                  state.data.toString(),
+                  count.toString(),
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: 20),
@@ -40,15 +43,15 @@ class _IncrementDecrementState extends State<IncrementDecrement> {
                     ElevatedButton.icon(
                       ///Triggering the increment function after tapping on button
                       onPressed: () =>
-                          incrementDecrementViewModel.increment(state.data),
+                          incrementDecrementViewModel.increment(count),
                       label: const Text("Increment"),
                       icon: const Icon(Icons.add),
                     ),
                     const SizedBox(width: 20),
                     ElevatedButton.icon(
-                      ///Triggering the increment function after tapping on button
+                      ///Triggering the decrement function after tapping on button
                       onPressed: () =>
-                          incrementDecrementViewModel.decrement(state.data),
+                          incrementDecrementViewModel.decrement(count),
                       label: const Text("Decrement"),
                       icon: const Icon(Icons.remove),
                     ),

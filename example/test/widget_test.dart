@@ -1,30 +1,28 @@
-// This is a basic Flutter widget test.
+// Basic smoke test for the IncrementDecrement example screen.
 //
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// It verifies that a `VelocityBloc<int>` updates the UI through
+// `onUpdateData` when the counter buttons are tapped.
 
-import 'package:flutter/material.dart';
+import 'package:example/screens/increment_decrement/increment_decrement_imports.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:example/main.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(MyApp());
+  testWidgets('increments and decrements the counter', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: IncrementDecrement(title: 'Increment Decrement'),
+      ),
+    );
 
-    // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    await tester.tap(find.text('Increment'));
     await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
     expect(find.text('1'), findsOneWidget);
+
+    await tester.tap(find.text('Decrement'));
+    await tester.pump();
+    expect(find.text('0'), findsOneWidget);
   });
 }

@@ -1,7 +1,7 @@
 part of 'router_imports.dart';
 
 @AutoRouterConfig(replaceInRouteName: "Route")
-class AppRouter extends $AppRouter {
+class AppRouter extends RootStackRouter {
   @override
   RouteType get defaultRouteType => const RouteType.material();
 

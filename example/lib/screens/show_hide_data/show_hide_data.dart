@@ -11,32 +11,34 @@ class ShowHideData extends StatefulWidget {
 }
 
 class _ShowHideDataState extends State<ShowHideData> {
+  /// Creating an Instance of controller or view_model
+  ShowHideDataViewModel showHideDataViewModel = ShowHideDataViewModel();
+
   @override
   Widget build(BuildContext context) {
-    ShowHideDataViewModel showHideDataViewModel = ShowHideDataViewModel();
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.title),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
-      body: BlocBuilder<VelocityBloc<bool>, VelocityState<bool>>(
+      body: VelocityBlocBuilder<bool>(
         bloc: showHideDataViewModel.isHidden,
-        builder: (context, state) {
+        builder: (context, isHidden) {
           return Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                !state.data ? const Text("123456") : const Text("******"),
+                !isHidden ? const Text("123456") : const Text("******"),
                 const SizedBox(height: 10),
                 SizedBox(
                   height: 50,
                   width: 200,
                   child: ElevatedButton(
                     onPressed: () {
-                      showHideDataViewModel.isHidden.onUpdateData(!state.data);
+                      showHideDataViewModel.isHidden.onUpdateData(!isHidden);
                     },
-                    child: !state.data
+                    child: !isHidden
                         ? const Text("Hide Data")
                         : const Text("Show Data"),
                   ),

@@ -5,13 +5,13 @@ class IncrementDecrementViewModel {
   VelocityBloc<int> counterBloc = VelocityBloc<int>(0);
 
   /// Function increases the counter by 1 and update the UI using onUpdateData().
-  increment(data) {
+  void increment(int data) {
     data++;
     counterBloc.onUpdateData(data);
   }
 
   /// Function decreases the counter by 1 and update the UI using onUpdateData().
-  decrement(data) {
+  void decrement(int data) {
     data--;
     counterBloc.onUpdateData(data);
   }

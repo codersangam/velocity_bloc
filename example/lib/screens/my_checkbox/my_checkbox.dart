@@ -25,16 +25,15 @@ class _MyCheckboxState extends State<MyCheckbox> {
         children: [
           Row(
             children: [
-              BlocBuilder<VelocityBloc<bool>, VelocityState<bool>>(
+              VelocityBlocBuilder<bool>(
                 bloc: myCheckboxViewModel.isChecked,
-                builder: (context, state) {
+                builder: (context, isChecked) {
                   return Checkbox(
-                    ///state.data holds the current state of checkbox
-                    value: state.data,
+                    ///value holds the current state of the checkbox
+                    value: isChecked,
                     onChanged: (value) {
-                      ///when clicked on checkbox, checkbox is updtaed to false if true or true if it is false.
-                      ///toggle() handles if true then false, if false then true.
-                      myCheckboxViewModel.isChecked.onUpdateData(!state.data);
+                      ///when clicked on checkbox, checkbox is updated to false if true or true if it is false.
+                      myCheckboxViewModel.isChecked.onUpdateData(!isChecked);
                     },
                   );
                 },
